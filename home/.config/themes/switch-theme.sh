@@ -55,6 +55,7 @@ cat > "$HOME/.config/rofi/colors.rasi" <<EOF
     bg: #$BG;
     fg: #$FG;
     accent: #$ACCENT;
+    red: #$RED;
     glass: #$BG$PANEL;
     field: #${FG}12;
     soft: #${FG}cc;
@@ -62,27 +63,30 @@ cat > "$HOME/.config/rofi/colors.rasi" <<EOF
 }
 EOF
 
-HEAD="<span size='small' weight='bold' color='#$ACCENT'>%a</span>\\n<b>%s</b>"
+# Notifications: the launcher's dark panel, title in the accent color, no app name
+TITLE="<b><span color='#$ACCENT'>%s</span></b>"
 cat >> "$HOME/.config/mako/config" <<EOF
 
 [urgency=low]
-background-color=#$BG$GLASS
-border-color=#${FG}26
+background-color=#$BG$PANEL
+border-color=#${FG}33
 text-color=#${FG}b3
-format=$HEAD\\n%b
+format=<b>%s</b>\\n%b
 
 [urgency=normal]
-background-color=#$BG$GLASS
-border-color=#${FG}26
-format=$HEAD\\n%b
+background-color=#$BG$PANEL
+border-color=#$ACCENT
+text-color=#${FG}d9
+format=$TITLE\\n%b
 
 [urgency=critical]
-background-color=#$BG$GLASS
+background-color=#$BG$PANEL
 border-color=#$RED
-format=$HEAD\\n%b
+text-color=#${FG}
+format=<b><span color='#$RED'>%s</span></b>\\n%b
 
 [body=""]
-format=$HEAD
+format=<b>%s</b>
 
 [category=osd]
 format=%b
@@ -97,6 +101,7 @@ case "$THEME" in
     *)                            YARU=Yaru-blue ;;
 esac
 sed -i "s/^icon-theme=.*/icon-theme=$YARU/" "$HOME/.config/fuzzel/fuzzel.ini"
+sed -i "s#^icon-path=.*#icon-path=/usr/share/icons/$YARU:/usr/share/icons/Yaru#" "$HOME/.config/mako/config"
 # Same font as the terminal in every GTK app (and Chrome's own interface)
 gsettings set org.gnome.desktop.interface font-name "Iosevka Nerd Font Propo 12" 2>/dev/null
 gsettings set org.gnome.desktop.interface document-font-name "Iosevka Nerd Font Propo 12" 2>/dev/null

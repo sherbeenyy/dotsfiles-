@@ -3,13 +3,24 @@
 #   launcher                      open the app launcher
 #   ... | launcher -d [options]   pick a line, with fuzzel's options:
 #                                 -p prompt, -l lines, -w width, --index
+#                                 --preview  also show the picked line's image, large
+#                                 --button TEXT  red button by the search box (or Alt+Delete);
+#                                                pressing it exits with status 10
 # Uses rofi (built into ~/.local/opt/rofi), or fuzzel if rofi isn't there.
 
 ROFI="$HOME/.local/opt/rofi/bin/rofi"
-[ -x "$ROFI" ] || exec fuzzel "$@"
+if [ ! -x "$ROFI" ]; then
+    skip=
+    for a; do
+        shift
+        if [ -n "$skip" ]; then skip=; continue; fi
+        case "$a" in --preview) ;; --button) skip=1 ;; *) set -- "$@" "$a" ;; esac
+    done
+    exec fuzzel "$@"
+fi
 [ $# -eq 0 ] && exec "$ROFI" -show drun
 
-ARGS=(-dmenu -i -no-custom)
+ARGS=(-dmenu -i -no-custom -matching normal -no-sort)
 WIDTH=30
 ROW="element { children: [ element-text ]; }"   # menus have their icons in the text
 while [ $# -gt 0 ]; do
@@ -19,8 +30,28 @@ while [ $# -gt 0 ]; do
         -p|--prompt)    ARGS+=(-p "$(sed 's/ *$//' <<<"$2")"); shift ;;
         -l|--lines)     ARGS+=(-l "$2"); shift ;;
         -w|--width)     WIDTH=$2; shift ;;
-        --line-height)  ROW='element-icon { size: 44px; }'; shift ;;
+        --preview)      PREVIEW=1 ;;
+        --button)       BUTTON=$2; shift ;;
     esac
     shift
 done
+if [ -n "$PREVIEW" ]; then
+    ROW='element-icon { size: 40px; }
+         mainbox { children: [ inputbar, body ]; }
+         body { orientation: horizontal; spacing: 14px; children: [ listview, icon-current-entry ]; }
+         icon-current-entry { size: 380px; expand: false; padding: 14px; border-radius: 12px;
+                              background-color: @field; vertical-align: 0.5; horizontal-align: 0.5; }'
+    WIDTH=92
+fi
+if [ -n "$BUTTON" ]; then
+    ARGS+=(-kb-custom-1 "Alt+Delete")
+    # one quoted value per line: rofi reads two on the same line as a single string
+    ROW+=" inputbar { children: [ prompt, entry, button-action ]; padding: 7px 8px 7px 16px; }
+         prompt, entry { vertical-align: 0.5; }
+         button-action { expand: false; cursor: pointer;
+                         content: \"$BUTTON\";
+                         action: \"kb-custom-1\";
+                         padding: 6px 14px; border-radius: 9px; vertical-align: 0.5;
+                         background-color: @red; text-color: @bg; }"
+fi
 exec "$ROFI" "${ARGS[@]}" -theme-str "$ROW" -theme-str "window { width: $((WIDTH * 10 + 80))px; }"

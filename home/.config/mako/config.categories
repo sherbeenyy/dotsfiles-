@@ -6,10 +6,10 @@ format=%b
 anchor=bottom-center
 outer-margin=0,0,70,0
 padding=12,26
-width=300
-height=50
-border-size=1
-border-radius=25
+width=280
+height=54
+border-size=2
+border-radius=18
 font=Iosevka Nerd Font Propo Bold 14
 text-alignment=center
 icons=0
@@ -22,4 +22,5 @@ default-timeout=15000
 
 # Screenshots / copied images: bigger image preview
 [app-name=Screenshot]
-max-icon-size=128
+max-icon-size=150
+height=230
