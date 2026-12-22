@@ -122,3 +122,6 @@ alias theme='~/.config/themes/switch-theme.sh'
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# DockAmp: launch detached from the terminal
+alias dockamp='command dockamp >/dev/null 2>&1 &!'
