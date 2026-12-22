@@ -1,0 +1,62 @@
+# SwayFX effects (loaded by config-fx, after the normal config)
+
+### Room to breathe
+gaps inner 8
+gaps outer 4
+default_border pixel 2
+default_floating_border pixel 2
+
+### Rounded corners
+corner_radius 14
+
+### Frosted glass behind anything translucent
+blur enable
+blur_xray disable
+blur_passes 3
+blur_radius 5
+blur_noise 0.02
+blur_brightness 1.0
+blur_contrast 1.1
+# Keep at 1: anything else turns dark backgrounds grey
+blur_saturation 1.0
+
+### Soft shadows, deeper on the focused window
+shadows enable
+shadow_blur_radius 28
+shadow_offset 0 6
+shadow_color #000000B0
+shadow_inactive_color #00000060
+
+### Unfocused windows step back a little
+default_dim_inactive 0.12
+for_window [app_id="at.yrlf.wl_mirror"] dim_inactive 0.0
+
+### Launcher and notifications (the bar keeps its own solid look)
+layer_effects "launcher" {
+    blur enable
+    shadows enable
+    corner_radius 14
+}
+# rofi covers the whole screen and draws its panel in the middle: blur only the panel
+layer_effects "rofi" {
+    blur enable
+    blur_ignore_transparent enable
+}
+layer_effects "notifications" {
+    blur enable
+    blur_ignore_transparent enable
+}
+
+### Every app is see-through, with the blur behind it
+# Whole windows fade, text included, so don't go much below 0.75.
+set $glass 0.8
+for_window [app_id=".*"] opacity $glass
+for_window [class=".*"] opacity $glass
+# foot has its own see-through background, which keeps its text solid
+for_window [app_id="^(foot|floating-terminal)$"] opacity 1
+# Video, images and screen mirroring stay solid
+for_window [app_id="(?i)(vlc|totem|mpv|imv|eog|loupe|swappy|satty|wl_mirror)"] opacity 1
+for_window [class="(?i)(vlc|mpv)"] opacity 1
+# Focused window: solid / see-through again (handy for videos in the browser)
+bindsym --to-code $mod+u opacity 1
+bindsym --to-code $mod+Shift+u opacity $glass

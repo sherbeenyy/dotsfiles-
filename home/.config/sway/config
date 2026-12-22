@@ -3,14 +3,16 @@
 ### Variables
 # Portals outlive the previous sway session with dead backends, which makes waybar and
 # GTK apps wait ~25s on startup. Stop them so D-Bus restarts them for this session.
-exec "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway SWAYSOCK && systemctl --user stop xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr xdg-desktop-portal-gnome"
+# The gtk backend is then started by hand: if it was tried before WAYLAND_DISPLAY was
+# set, it has already failed, and waybar would time out waiting for it and quit.
+exec "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway SWAYSOCK && systemctl --user stop xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr xdg-desktop-portal-gnome; systemctl --user reset-failed xdg-desktop-portal xdg-desktop-portal-gtk; systemctl --user start xdg-desktop-portal-gtk"
 set $mod Mod4
 set $left h
 set $down j
 set $up k
 set $right l
 set $term foot
-set $menu fuzzel
+set $menu ~/.local/bin/launcher
 
 # System-level defaults must load first so user preferences override them
 include /etc/sway/config-vars.d/*

@@ -1,0 +1,44 @@
+# Swaylock. switch-theme.sh fills in the @colors@ from the active theme and
+# writes the result to ~/.config/swaylock/config.
+
+daemonize
+ignore-empty-password
+show-failed-attempts
+
+# Blurred wallpaper (made by switch-theme.sh)
+image=~/.cache/lock-background.jpg
+scaling=fill
+color=@bg@
+
+font=Iosevka Nerd Font Propo
+font-size=26
+indicator-radius=100
+indicator-thickness=6
+
+inside-color=@bg@99
+inside-clear-color=@bg@99
+inside-caps-lock-color=@bg@99
+inside-ver-color=@bg@99
+inside-wrong-color=@bg@99
+
+ring-color=@fg@22
+ring-clear-color=@yellow@
+ring-caps-lock-color=@yellow@
+ring-ver-color=@accent@
+ring-wrong-color=@red@
+
+key-hl-color=@accent@
+bs-hl-color=@red@
+separator-color=00000000
+
+text-color=@fg@
+text-clear-color=@yellow@
+text-caps-lock-color=@yellow@
+text-ver-color=@accent@
+text-wrong-color=@red@
+
+line-color=00000000
+line-clear-color=00000000
+line-caps-lock-color=00000000
+line-ver-color=00000000
+line-wrong-color=00000000

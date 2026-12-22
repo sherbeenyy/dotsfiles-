@@ -13,7 +13,7 @@ for t in $ALL_THEMES; do
 done
 
 # Fuzzel dropdown for themes
-CHOICE=$(echo -e "$THEME_LIST" | fuzzel -d -p "󰏘   " --lines 11 -w 30)
+CHOICE=$(echo -e "$THEME_LIST" | ~/.local/bin/launcher -d -p "󰏘   " --lines 11 -w 30)
 
 if [ ! -z "$CHOICE" ]; then
     # Strip the (Active) part

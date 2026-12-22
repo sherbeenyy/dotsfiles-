@@ -43,7 +43,7 @@ menu() {
     done <<<"$LIST"
 }
 
-IDX=$(menu | fuzzel -d --index -p "󰅌   " -w 60 -l 8 --line-height 40) || exit 0
+IDX=$(menu | ~/.local/bin/launcher -d --index -p "󰅌   " -w 60 -l 8 --line-height 40) || exit 0
 
 LINE=$(sed -n "$((IDX + 1))p" <<<"$LIST")
 cliphist decode <<<"$LINE" | wl-copy

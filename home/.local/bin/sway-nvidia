@@ -43,6 +43,21 @@ if [ -e "$intel" ] && [ -e "$nvidia" ]; then
     echo "sway-nvidia: rendering on ${SWAY_GPU:-intel} ($WLR_DRM_DEVICES)"
 fi
 
+# SwayFX (sway with blur, rounded corners and shadows), built into its own folder.
+# It always draws with its own GLES renderer; WLR_RENDERER only affects the copy to
+# the HDMI screen. Back to stock sway: touch ~/.config/sway/stock
+FX="$HOME/.local/opt/swayfx/bin/sway"
+if [ -x "$FX" ] && [ ! -e "$HOME/.config/sway/stock" ]; then
+    start=$(date +%s)
+    "$FX" --unsupported-gpu -c "$HOME/.config/sway/config-fx" "$@"
+    rc=$?
+    # Only fall through to stock sway if SwayFX died right away
+    if [ $rc -eq 0 ] || [ $(( $(date +%s) - start )) -ge 10 ]; then
+        exit $rc
+    fi
+    echo "sway-nvidia: SwayFX failed at startup (exit $rc), starting stock sway"
+fi
+
 # If sway dies right away with a custom renderer, retry with the default one
 start=$(date +%s)
 sway --unsupported-gpu "$@"

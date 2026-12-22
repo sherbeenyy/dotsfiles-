@@ -1,6 +1,6 @@
 # dotfiles
 
-Sway rice: sway · waybar · foot · fuzzel · mako · swaylock · satty · starship · oh-my-zsh,
+Sway rice: SwayFX · waybar · foot · rofi · mako · swaylock · satty · starship · oh-my-zsh,
 with 11 switchable themes (`Alt+T` or `theme <name>`).
 
 ## Fresh Debian install
@@ -35,7 +35,14 @@ Steps can be run one at a time: `./install.sh links`, `./install.sh fonts`, … 
 | `packages/` | What was installed on the old Ubuntu, for reference (apt + snaps). |
 
 Generated per machine and ignored by git: `themes/current`, `starship.toml`, `fuzzel/fuzzel.ini`,
-`mako/config` (built by `switch-theme.sh`), and sway's display `*.state` files.
+`mako/config`, `rofi/colors.rasi`, `swaylock/config` (built by `switch-theme.sh`), and sway's display `*.state` files.
+
+## SwayFX
+
+`./install.sh builds` builds SwayFX and rofi into `~/.local/opt`. The login session uses SwayFX
+with `sway/config-fx`, which is the normal `sway/config` plus `sway/effects` (blur, corners,
+shadows, opacity). If SwayFX fails at startup it falls back to stock sway; to always use stock
+sway: `touch ~/.config/sway/stock`.
 
 ## Adding a new config
 

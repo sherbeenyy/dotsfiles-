@@ -1,0 +1,162 @@
+@import url("../themes/current/waybar-colors.css");
+
+/* "Glass": translucent pills that SwayFX blurs from behind. One accent color,
+   everything else is quiet until it needs attention. Colors come from the active theme. */
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Iosevka Nerd Font Propo", "Symbols Nerd Font", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @fg;
+}
+
+tooltip {
+    background: alpha(@bg, 0.95);
+    border: 1px solid alpha(@fg, 0.12);
+    border-radius: 14px;
+}
+
+tooltip label {
+    font-family: "Iosevka Nerd Font Mono", monospace;
+    font-weight: 500;
+    color: @fg;
+    padding: 8px 12px;
+}
+
+/* ---------- Pills ---------- */
+#custom-debian,
+#workspaces,
+#mode,
+#window,
+#clock,
+#system,
+#controls,
+#tray,
+#custom-power {
+    background: alpha(@bg, 0.55);
+    border: 1px solid alpha(@fg, 0.10);
+    border-radius: 20px;
+    padding: 0 16px;
+}
+
+#custom-debian,
+#custom-power {
+    font-size: 17px;
+    padding: 0 12px;
+    transition: all 0.2s ease;
+}
+
+#custom-debian { color: @accent; }
+#custom-power  { color: alpha(@fg, 0.75); }
+
+#custom-debian:hover {
+    background: @accent;
+    color: @bg;
+}
+
+#custom-power:hover {
+    background: @red;
+    color: @bg;
+}
+
+/* ---------- Workspaces ---------- */
+#workspaces {
+    padding: 0 5px;
+}
+
+#workspaces button {
+    color: alpha(@fg, 0.50);
+    padding: 0;
+    margin: 5px 2px;
+    min-width: 28px;
+    border-radius: 14px;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#workspaces button:hover {
+    background: alpha(@fg, 0.12);
+    color: @fg;
+    box-shadow: none;
+}
+
+#workspaces button.visible { color: @fg; }
+
+#workspaces button.focused {
+    background: @accent;
+    color: @bg;
+    min-width: 46px;
+}
+
+#workspaces button.urgent {
+    background: @red;
+    color: @bg;
+}
+
+#mode {
+    background: @red;
+    color: @bg;
+}
+
+#window {
+    color: alpha(@fg, 0.80);
+    font-weight: 500;
+}
+
+window#waybar.empty #window {
+    background: transparent;
+    border-color: transparent;
+}
+
+/* ---------- Right side ---------- */
+#system,
+#controls {
+    padding: 0 8px;
+}
+
+#cpu,
+#memory,
+#custom-gpu,
+#backlight,
+#pulseaudio,
+#network,
+#battery {
+    color: alpha(@fg, 0.88);
+    padding: 0 8px;
+    transition: color 0.2s ease;
+}
+
+#cpu:hover,
+#memory:hover,
+#custom-gpu:hover,
+#backlight:hover,
+#pulseaudio:hover,
+#network:hover,
+#battery:hover {
+    color: @accent;
+}
+
+#custom-gpu.asleep,
+#pulseaudio.muted:not(.mic) {
+    color: alpha(@fg, 0.40);
+}
+
+#pulseaudio.mic.source-muted,
+#network.disconnected,
+#battery.critical:not(.charging) {
+    color: @red;
+}
+
+#battery.charging,
+#battery.plugged { color: @accent; }
+#battery.warning:not(.charging) { color: @yellow; }
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}

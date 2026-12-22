@@ -1,0 +1,26 @@
+#!/bin/bash
+# App launcher, and the picker behind every menu (power, clipboard, screenshot...).
+#   launcher                      open the app launcher
+#   ... | launcher -d [options]   pick a line, with fuzzel's options:
+#                                 -p prompt, -l lines, -w width, --index
+# Uses rofi (built into ~/.local/opt/rofi), or fuzzel if rofi isn't there.
+
+ROFI="$HOME/.local/opt/rofi/bin/rofi"
+[ -x "$ROFI" ] || exec fuzzel "$@"
+[ $# -eq 0 ] && exec "$ROFI" -show drun
+
+ARGS=(-dmenu -i -no-custom)
+WIDTH=30
+ROW="element { children: [ element-text ]; }"   # menus have their icons in the text
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -d|--dmenu)     ;;
+        --index)        ARGS+=(-format i) ;;
+        -p|--prompt)    ARGS+=(-p "$(sed 's/ *$//' <<<"$2")"); shift ;;
+        -l|--lines)     ARGS+=(-l "$2"); shift ;;
+        -w|--width)     WIDTH=$2; shift ;;
+        --line-height)  ROW='element-icon { size: 44px; }'; shift ;;
+    esac
+    shift
+done
+exec "$ROFI" "${ARGS[@]}" -theme-str "$ROW" -theme-str "window { width: $((WIDTH * 10 + 80))px; }"

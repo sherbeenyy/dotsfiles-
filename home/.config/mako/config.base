@@ -1,27 +1,29 @@
-# Mako - notifications in the top-right corner, under the bar.
-# Colors come from the active theme (themes/<name>/mako-colors).
+# Mako - notification cards in the top-right corner, under the bar.
+# Colors come from the active theme (themes/<name>/mako-colors), then
+# switch-theme.sh adds the glass background, thin border and text format.
 
 # Placement & Geometry
 anchor=top-right
 layer=overlay
-margin=10,10,0,0
-padding=14,18
-width=380
-height=160
-border-size=2
-border-radius=14
-max-visible=5
+outer-margin=10,8,0,0
+margin=5
+padding=16,20
+width=400
+height=200
+border-size=1
+border-radius=22
+max-visible=4
 
 # Icons
 icons=1
 icon-path=/usr/share/icons/Yaru
-max-icon-size=40
+max-icon-size=48
 icon-location=left
+icon-border-radius=12
 
 # Typography
 font=Iosevka Nerd Font Propo 12
 markup=1
-format=<b>%s</b>\n%b
 on-notify=exec pw-play /usr/share/sounds/Yaru/stereo/message-new-instant.oga
 
 # Timing

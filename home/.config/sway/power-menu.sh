@@ -2,7 +2,7 @@
 # Power menu for the waybar power button
 
 CHOICE=$(printf '%s\n' "󰌾  Lock" "󰤄  Suspend" "󰍃  Log out" "󰜉  Reboot" "󰐥  Shut down" \
-    | fuzzel -d -p "󰐥   " --lines 5 -w 22)
+    | ~/.local/bin/launcher -d -p "󰐥   " --lines 5 -w 22)
 
 case "$CHOICE" in
     *Lock)       swaylock ;;

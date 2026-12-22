@@ -1,0 +1,87 @@
+/* Launcher and menus: a glass panel with a rounded highlight.
+   colors.rasi is written by switch-theme.sh from the active theme. */
+configuration {
+    modes: "drun";
+    show-icons: true;
+    terminal: "foot";
+    drun-display-format: "{name}";
+    display-drun: "❯";
+    matching: "fuzzy";
+    sort: true;
+    sorting-method: "fzf";
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+}
+
+@theme "/dev/null"
+@import "colors.rasi"
+
+* {
+    font: "Iosevka Nerd Font Propo 14";
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    width: 480px;
+    background-color: @glass;
+    border: 2px;
+    border-color: @accent;
+    border-radius: 18px;
+}
+
+mainbox {
+    padding: 14px;
+    spacing: 12px;
+}
+
+inputbar {
+    children: [ prompt, entry ];
+    padding: 11px 16px;
+    spacing: 12px;
+    border-radius: 12px;
+    background-color: @field;
+}
+
+prompt { text-color: @accent; }
+
+entry {
+    placeholder: "Search";
+    placeholder-color: @dim;
+    cursor: text;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    spacing: 4px;
+    fixed-height: false;
+    scrollbar: false;
+}
+
+element {
+    padding: 8px 14px;
+    spacing: 14px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+element selected { background-color: @accent; }
+
+element-icon {
+    size: 26px;
+    cursor: inherit;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color: @soft;
+    cursor: inherit;
+}
+
+element-text selected {
+    text-color: @bg;
+    font: "Iosevka Nerd Font Propo Bold 14";
+}
+
+error-message { padding: 16px; }

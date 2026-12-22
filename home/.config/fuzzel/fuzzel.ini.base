@@ -1,18 +1,21 @@
-
+# Launcher and menus: a small dark glass panel in the middle of the screen.
+# switch-theme.sh adds the colors from the active theme.
 [main]
 font=Iosevka Nerd Font Propo:size=13
-prompt="󰍉   "
+use-bold=yes
+prompt="❯  "
 icon-theme=Yaru-dark
 icons-enabled=yes
 layer=overlay
+anchor=center
 lines=8
-width=38
-horizontal-pad=24
+width=36
+horizontal-pad=26
 vertical-pad=20
-inner-pad=14
+inner-pad=12
 line-height=26
-letter-spacing=0.2
+image-size-ratio=0.5
 
 [border]
 width=2
-radius=16
+radius=14

@@ -2,6 +2,8 @@
 home/.config/themes/current
 home/.config/fuzzel/fuzzel.ini
 home/.config/mako/config
+home/.config/rofi/colors.rasi
+home/.config/swaylock/config
 home/.config/starship.toml
 home/.config/sway/*.state
 home/.config/sway/display-workspaces.conf

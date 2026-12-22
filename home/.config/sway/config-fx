@@ -1,0 +1,5 @@
+# Config for SwayFX: the normal config plus the effects.
+# Stock sway doesn't know the effect commands, so sway-nvidia only passes this
+# file to SwayFX. Keybindings and everything else still live in "config".
+include ~/.config/sway/config
+include ~/.config/sway/effects

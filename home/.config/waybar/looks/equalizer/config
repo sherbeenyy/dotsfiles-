@@ -7,7 +7,7 @@
     "custom/debian": {
         "format": "",
         "tooltip-format": "Open apps",
-        "on-click": "fuzzel"
+        "on-click": "~/.local/bin/launcher"
     },
     "sway/workspaces": {
         "disable-scroll": true,

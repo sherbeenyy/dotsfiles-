@@ -195,7 +195,7 @@ describe() {
 # Ask to keep the new settings; no answer within 15s counts as "revert"
 confirm() {
     local c
-    c=$(printf '%s\n' "󰄬   Keep these settings" "󰕍   Revert" | timeout 15 fuzzel -d -p "Keep? reverts in 15s   " -w 40 -l 2)
+    c=$(printf '%s\n' "󰄬   Keep these settings" "󰕍   Revert" | timeout 15 ~/.local/bin/launcher -d -p "Keep? reverts in 15s   " -w 40 -l 2)
     [[ $c == *Keep* ]]
 }
 
@@ -216,7 +216,7 @@ try_set() {
 pick() {
     local prompt=$1 lines idx
     lines=$(cat)
-    idx=$(cut -f1 <<<"$lines" | fuzzel -d --index -p "$prompt" -w 36 -l 10) || return 1
+    idx=$(cut -f1 <<<"$lines" | ~/.local/bin/launcher -d --index -p "$prompt" -w 36 -l 10) || return 1
     sed -n "$((idx + 1))p" <<<"$lines" | cut -f2
 }
 
@@ -232,7 +232,7 @@ screen_menu() {
         "󰑓   Refresh rate    $(( (hz + 500) / 1000 )) Hz" \
         "󰁌   Scale           ×$scale" \
         "󰑐   Reset to automatic" \
-        | fuzzel -d -p "$name   " -w 40 -l 4) || return 1
+        | ~/.local/bin/launcher -d -p "$name   " -w 40 -l 4) || return 1
 
     case "$choice" in
         *Resolution*)
@@ -267,7 +267,7 @@ resolution() {
             out=$EXTERNAL
         else
             c=$(printf '%s\n' "󰌢   Laptop       $(describe "$LAPTOP")" "󰍹   External     $(describe "$EXTERNAL")" \
-                | fuzzel -d -p "󰍹   " -w 46 -l 2) || exit 0
+                | ~/.local/bin/launcher -d -p "󰍹   " -w 46 -l 2) || exit 0
             [[ $c == *Laptop* ]] && out=$LAPTOP || out=$EXTERNAL
         fi
     fi
@@ -293,7 +293,7 @@ menu() {
         "   Laptop refresh: $cur_hz (toggle)" \
         "   Resolution & scale…" \
         "   Re-detect / re-apply" \
-        | fuzzel -d -p "󰍹   " -w 45 -l 12)
+        | ~/.local/bin/launcher -d -p "󰍹   " -w 45 -l 12)
 
     case "$choice" in
         *"on the RIGHT"*) MODE=extend SIDE=right ;;
