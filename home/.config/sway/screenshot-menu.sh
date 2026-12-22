@@ -1,13 +1,11 @@
 #!/bin/bash
-# Screenshot straight into satty: the shot goes to the clipboard right away,
-# then satty opens fullscreen on the focused screen with the crop tool ready.
-#   screenshot-menu.sh          focused screen
-#   screenshot-menu.sh all      all screens
+# Screenshot, then pick what to do with it from a menu.
+#   screenshot-menu.sh          drag to select a region (Esc/right-click cancels)
+#   screenshot-menu.sh all      all screens, no selection
 #
-# In satty: drag to crop, annotate, Enter = copy + save, Esc = close
-# (the unedited shot is already in the clipboard).
+# Menu: Copy | Copy + Save | Save | Edit (draw in swappy, press Esc, then pick from the menu again)
+# Saved shots go to ~/Pictures/Screenshots.
 
-# satty lives in ~/.local/bin, which sway's own PATH may not include
 export PATH="$HOME/.local/bin:$PATH"
 
 SAVE_DIR="$HOME/Pictures/Screenshots"
@@ -21,21 +19,37 @@ notify() { notify-send -a Screenshot -i "$2" "$1" "$3"; }
 if [ "$1" = all ]; then
     grim "$TMP"
 else
-    grim -o "$(swaymsg -t get_outputs -r | jq -r '.[] | select(.focused).name')" "$TMP"
+    GEOM=$(slurp -d) || exit 0   # cancelled
+    [ -n "$GEOM" ] || exit 0
+    grim -g "$GEOM" "$TMP"
 fi
 
-[ -s "$TMP" ] || exit 1
-wl-copy --type image/png < "$TMP"
+[ -s "$TMP" ] || { notify-send -a Screenshot "Screenshot failed" "grim produced no image"; exit 1; }
 
-# Config: ~/.config/satty/config.toml (Enter copies with wl-copy and saves to $FILE)
-satty --filename "$TMP" --output-filename "$FILE" --fullscreen --initial-tool crop
+# Menu loops so "Edit" comes back here with the edited image.
+while :; do
+    CHOICE=$(printf '%s\n' "󰆏  Copy" "󰆓  Copy + Save" "󰉉  Save" "󰏫  Edit" \
+        | ~/.local/bin/launcher -d -p "󰹑   " --lines 4 -w 22)
 
-if [ -s "$FILE" ]; then
-    notify "Screenshot copied & saved" "$FILE" "~/Pictures/Screenshots/$(basename "$FILE")"
-else
-    # Preview what's in the clipboard now (the edited image after Ctrl+C);
-    # $TMP can't be used as it's deleted on exit
-    LAST="${XDG_CACHE_HOME:-$HOME/.cache}/screenshot-last.png"
-    wl-paste --type image/png > "$LAST" 2>/dev/null || cp "$TMP" "$LAST"
-    notify "Screenshot copied" "$LAST" "Not saved to disk."
-fi
+    case "$CHOICE" in
+        *"Copy + Save")
+            cp "$TMP" "$FILE"
+            wl-copy --type image/png < "$TMP"
+            notify "Screenshot copied & saved" "$FILE" "~/Pictures/Screenshots/$(basename "$FILE")" ;;
+        *Copy)
+            wl-copy --type image/png < "$TMP"
+            LAST="${XDG_CACHE_HOME:-$HOME/.cache}/screenshot-last.png"   # $TMP is deleted on exit
+            cp "$TMP" "$LAST"
+            notify "Screenshot copied" "$LAST" "Not saved to disk." ;;
+        *Save)
+            cp "$TMP" "$FILE"
+            notify "Screenshot saved" "$FILE" "~/Pictures/Screenshots/$(basename "$FILE")" ;;
+        *Edit)
+            # Draw, then close swappy (Esc); -o writes the edited image on exit
+            EDITED=$(mktemp --suffix=.png)
+            swappy -f "$TMP" -o "$EDITED"
+            [ -s "$EDITED" ] && mv "$EDITED" "$TMP" || rm -f "$EDITED"
+            continue ;;
+    esac
+    exit 0   # done, or menu dismissed
+done
