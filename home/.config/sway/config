@@ -261,6 +261,9 @@ for_window [app_id="at.yrlf.wl_mirror"] inhibit_idle visible
 exec_always killall battery-monitor.sh
 exec_always ~/.config/sway/battery-monitor.sh
 
+### Camera switch popup (physical switch on the side)
+exec ~/.config/sway/camera-monitor.py
+
 ### Sticky Note (pinned behind all windows)
 # --to-code: work on any keyboard layout. --inhibited: work even if an app blocks shortcuts.
 exec ~/.local/bin/sticky-note
