@@ -4,7 +4,7 @@
 #   ./install.sh            everything below, in order
 #   ./install.sh packages   apt packages + tools not in Debian (starship, satty, helix, yazi)
 #   ./install.sh builds     SwayFX (blur, rounded corners) and rofi, built into ~/.local/opt
-#   ./install.sh fonts      Iosevka / JetBrainsMono / Symbols Nerd Fonts
+#   ./install.sh fonts      Iosevka / JetBrainsMono / Symbols Nerd Fonts, IBM Plex Sans Arabic
 #   ./install.sh shell      oh-my-zsh + plugins, zsh as login shell
 #   ./install.sh links      symlink home/ into $HOME (existing files are backed up)
 #   ./install.sh theme      apply the theme and GTK settings
@@ -171,7 +171,7 @@ step_builds() {
 }
 
 step_fonts() {
-    say "Nerd Fonts"
+    say "Fonts"
     local dir="$HOME/.local/share/fonts"
     mkdir -p "$dir"
     for font in Iosevka JetBrainsMono NerdFontsSymbolsOnly; do
@@ -180,6 +180,16 @@ step_fonts() {
         mkdir -p "$dir/$font"
         curl -fsSL "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/$font.tar.xz" \
             | tar -xJ -C "$dir/$font" || warn "failed to download $font"
+    done
+
+    # Arabic font used by home/.config/fontconfig/fonts.conf
+    local plex="$dir/IBMPlexSansArabic" file
+    mkdir -p "$plex"
+    for file in IBMPlexSansArabic-{Thin,ExtraLight,Light,Regular,Medium,SemiBold,Bold}.ttf OFL.txt; do
+        [ -s "$plex/$file" ] && continue
+        echo "  downloading $file"
+        curl -fsSL -o "$plex/$file" "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsansarabic/$file" \
+            || { rm -f "$plex/$file"; warn "failed to download $file"; }
     done
     fc-cache -f >/dev/null
 }
