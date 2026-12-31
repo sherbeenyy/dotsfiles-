@@ -1,0 +1,5 @@
+# SwayFX: neon light around the windows, pink on the focused one
+shadow_blur_radius 40
+shadow_offset 0 0
+shadow_color #ff2e9799
+shadow_inactive_color #2de2e626

@@ -4,7 +4,7 @@
 #   ./install.sh            everything below, in order
 #   ./install.sh packages   apt packages + tools not in Debian (starship, satty, helix, yazi)
 #   ./install.sh builds     SwayFX (blur, rounded corners) and rofi, built into ~/.local/opt
-#   ./install.sh fonts      Iosevka / JetBrainsMono / Symbols Nerd Fonts, IBM Plex Sans Arabic
+#   ./install.sh fonts      Iosevka / JetBrainsMono / Symbols Nerd Fonts, IBM Plex Sans Arabic, VT323
 #   ./install.sh shell      oh-my-zsh + plugins, zsh as login shell
 #   ./install.sh links      symlink home/ into $HOME (existing files are backed up)
 #   ./install.sh theme      apply the theme and GTK settings
@@ -27,7 +27,7 @@ ask()  { read -rp "$1 [y/N] " r; [[ $r == [yY]* ]]; }
 
 APT_PACKAGES=(
     # sway desktop
-    sway swaybg swaylock swayidle waybar foot fuzzel mako-notifier libnotify-bin
+    sway swaybg gtklock swaylock swayidle waybar foot fuzzel mako-notifier libnotify-bin
     wl-clipboard cliphist grim slurp wl-mirror brightnessctl jq psmisc xwayland
     xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk
     gnome-keyring libpam-gnome-keyring
@@ -190,6 +190,35 @@ step_fonts() {
         echo "  downloading $file"
         curl -fsSL -o "$plex/$file" "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsansarabic/$file" \
             || { rm -f "$plex/$file"; warn "failed to download $file"; }
+    done
+
+    # Fonts of the synthwave theme
+    local extra="$dir/Synthwave" src
+    mkdir -p "$extra"
+    for src in 'orbitron/Orbitron%5Bwght%5D.ttf' 'exo2/Exo2%5Bwght%5D.ttf' 'sharetechmono/ShareTechMono-Regular.ttf'; do
+        file=${src#*/}; file=${file/\%5B*\%5D/}   # without the [wght] part
+        [ -s "$extra/$file" ] && continue
+        echo "  downloading $file"
+        curl -fsSL -o "$extra/$file" "https://raw.githubusercontent.com/google/fonts/main/ofl/$src" \
+            || { rm -f "$extra/$file"; warn "failed to download $file"; }
+    done
+
+    # Terminus Bold for the classic theme (Nerd Fonts call it Terminess)
+    if [ ! -s "$dir/Terminus/TerminessNerdFont-Bold.ttf" ]; then
+        echo "  downloading Terminus"
+        mkdir -p "$dir/Terminus"
+        curl -fsSL "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Terminus.tar.xz" \
+            | tar -xJ -C "$dir/Terminus" TerminessNerdFont-Bold.ttf LICENSE.txt || warn "failed to download Terminus"
+    fi
+
+    # Old terminal font for the terminal lock screen
+    local vt="$dir/VT323"
+    mkdir -p "$vt"
+    for file in VT323-Regular.ttf OFL.txt; do
+        [ -s "$vt/$file" ] && continue
+        echo "  downloading $file"
+        curl -fsSL -o "$vt/$file" "https://raw.githubusercontent.com/google/fonts/main/ofl/vt323/$file" \
+            || { rm -f "$vt/$file"; warn "failed to download $file"; }
     done
     fc-cache -f >/dev/null
 }

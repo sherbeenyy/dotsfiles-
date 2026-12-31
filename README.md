@@ -1,7 +1,8 @@
 # dotfiles
 
-Sway rice: SwayFX · waybar · foot · rofi · mako · swaylock · satty · starship · oh-my-zsh,
-with 11 switchable themes (`Alt+T` or `theme <name>`).
+Sway rice: SwayFX · waybar · foot · rofi · mako · gtklock · satty · starship · oh-my-zsh,
+with 13 switchable themes (`Alt+T` or `theme <name>`). `synthwave` and `classic` also change the font
+and prompt, `synthwave` the wallpaper too; see `themes/synthwave/settings` to do that in another theme.
 
 ## Fresh Debian install
 
@@ -35,7 +36,14 @@ Steps can be run one at a time: `./install.sh links`, `./install.sh fonts`, … 
 | `packages/` | What was installed on the old Ubuntu, for reference (apt + snaps). |
 
 Generated per machine and ignored by git: `themes/current`, `starship.toml`, `fuzzel/fuzzel.ini`,
-`mako/config`, `rofi/colors.rasi`, `swaylock/config` (built by `switch-theme.sh`), and sway's display `*.state` files.
+`mako/config`, `rofi/colors.rasi`, `rofi/theme.rasi`, `swaylock/config` (built by `switch-theme.sh`), and sway's display `*.state` files.
+
+## Lock screen
+
+`Super+Escape` locks, `Super+Shift+Escape` picks a style. Each style is one CSS file in
+`home/.config/gtklock/styles`, with its clock format and position in the first comment (see `lock.sh`).
+If gtklock isn't installed or fails, `lock.sh` uses swaylock.
+swayidle (in `sway/config`) also locks after 5 idle minutes and before sleep.
 
 ## SwayFX
 

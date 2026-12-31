@@ -1,0 +1,15 @@
+/* lock: about=Thin clock in the middle, blurred wallpaper
+   lock: background=blur
+   lock: time=%-I:%M
+   lock: date=%A, %d %B */
+window #clock-label, window.focused:not(.hidden) #clock-label {
+    font-size: 200px;
+    font-weight: 200;
+}
+window #date-label, window.focused:not(.hidden) #date-label {
+    font-size: 28px;
+    color: alpha(@fg, 0.75);
+}
+#info-box { margin-bottom: 70px; }
+#input-field { border-bottom: 2px solid alpha(@fg, 0.25); border-radius: 0; }
+#input-field:focus { border-bottom-color: @accent; }

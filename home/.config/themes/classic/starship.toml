@@ -1,0 +1,51 @@
+# The prompt pet, folder and branch, with the command line below: ~/folder (main) ⏎ ❯
+format = "(${env_var.PET_OK}${env_var.PET_ERR}${env_var.PET_ZZ}${env_var.PET_HUNGRY} )$directory$git_branch$git_status$line_break$character"
+palette = "classic"
+
+[palettes.classic]
+red = "#e07a80"
+green = "#8fb28a"
+yellow = "#d6bd7e"
+blue = "#7fa6e0"
+magenta = "#b096c4"
+cyan = "#7fb0b5"
+white = "#d6deeb"
+black = "#1a2438"
+accent = "#a8cbe8"
+
+[directory]
+style = "white"
+read_only = ""
+truncation_length = 3
+truncate_to_repo = false
+
+[git_branch]
+symbol = ""
+style = "yellow"
+format = '[\($symbol$branch\)]($style) '
+
+[git_status]
+style = "red"
+format = '([$all_status$ahead_behind]($style) )'
+
+[character]
+success_symbol = "[❯](accent)"
+error_symbol = "[❯](red)"
+vimcmd_symbol = "[❮](green)"
+
+# Prompt cat (set by ~/.config/zsh/pet.zsh): one of these is set at a time
+[env_var.PET_OK]
+format = "[$env_value]($style) "
+style = "accent"
+
+[env_var.PET_ERR]
+format = "[$env_value]($style) "
+style = "red"
+
+[env_var.PET_ZZ]
+format = "[$env_value]($style) "
+style = "blue"
+
+[env_var.PET_HUNGRY]
+format = "[$env_value]($style) "
+style = "yellow"

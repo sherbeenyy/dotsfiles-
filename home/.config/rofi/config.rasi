@@ -85,3 +85,6 @@ element-text selected {
 }
 
 error-message { padding: 16px; }
+
+/* Font and details of the active theme, written by switch-theme.sh */
+@import "theme.rasi"

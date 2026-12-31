@@ -118,6 +118,9 @@ bindsym $mod+a focus parent
 bindsym $mod+Shift+minus move scratchpad
 bindsym $mod+minus scratchpad show
 
+# Play shipit sound:
+bindsym $mod+i exec ~/.config/sway/play-shipit.sh
+
 # Resizing containers:
 mode "resize" {
     bindsym $left resize shrink width 10px
@@ -137,7 +140,7 @@ bindsym $mod+r mode "resize"
 
 # Status Bar:
 bar {
-    swaybar_command waybar
+    swaybar_command waybar-run
 }
 
 ### Media and Brightness Keys
@@ -155,7 +158,15 @@ bindsym $mod+Shift+s exec ~/.config/sway/screenshot-menu.sh
 bindsym Shift+Print exec ~/.config/sway/screenshot-menu.sh all
 
 ### Screen Locker
-bindsym $mod+Escape exec swaylock
+bindsym $mod+Escape exec ~/.config/gtklock/lock.sh
+# Choose the lock screen style
+bindsym $mod+Shift+Escape exec ~/.config/gtklock/lock.sh pick
+# Lock after 5 idle minutes and before sleep; screen off a minute later.
+# Players and browsers hold this off while a video plays.
+exec swayidle -w \
+    timeout 300 ~/.config/gtklock/lock.sh \
+    timeout 360 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    before-sleep ~/.config/gtklock/lock.sh
 exec mako
 
 ### Clipboard History (cliphist + Fuzzel)

@@ -1,0 +1,22 @@
+background-color=#140a2bf2
+text-color=#f2e6ff
+border-color=#ff2e97
+progress-color=over #ff2e97
+
+[urgency=low]
+background-color=#2a1650f2
+border-color=#2a1650
+text-color=#8a74bd
+default-timeout=3000
+
+[urgency=normal]
+background-color=#140a2bf2
+border-color=#ff2e97
+text-color=#f2e6ff
+default-timeout=4500
+
+[urgency=critical]
+background-color=#140a2bf2
+border-color=#ff5364
+text-color=#f2e6ff
+default-timeout=0

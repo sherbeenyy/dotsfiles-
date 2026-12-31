@@ -1,0 +1,8 @@
+#!/bin/sh
+# Start waybar with freed memory scrubbed.
+# Waybar 0.12.0 never initialises the clock's cached month, so when the bar is
+# recreated (screen off/on, config reload) the new clock can find the old month
+# in reused memory and show an empty calendar. Fixed upstream after 0.12.0; once
+# Debian ships a newer waybar, set swaybar_command back to plain "waybar".
+export GLIBC_TUNABLES=glibc.malloc.tcache_count=0:glibc.malloc.perturb=85
+exec waybar "$@"

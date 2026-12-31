@@ -1,0 +1,2 @@
+window { border: 1px; border-color: #2f3d57; border-radius: 8px; }
+inputbar, element { border-radius: 5px; }

@@ -1,0 +1,26 @@
+/* lock: about=Everything on a dark card, sharp wallpaper
+   lock: background=sharp
+   lock: time=%-I:%M %p
+   lock: date=%A, %d %B
+   lock: width=340 */
+window #window-box {
+    background-color: alpha(@bg, 0.88);
+    border: 2px solid @accent;
+    border-radius: 20px;
+    padding: 48px 64px 32px 64px;
+}
+window #clock-label, window.focused:not(.hidden) #clock-label {
+    font-size: 92px;
+    font-weight: 500;
+}
+window #date-label, window.focused:not(.hidden) #date-label {
+    font-size: 22px;
+    color: @accent;
+}
+#info-box { margin-bottom: 36px; }
+#input-field {
+    background-color: alpha(@fg, 0.08);
+    border-radius: 12px;
+    padding: 0 16px;
+}
+#form-box { min-width: 340px; }

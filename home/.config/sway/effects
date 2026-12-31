@@ -60,3 +60,6 @@ for_window [class="(?i)(vlc|mpv)"] opacity 1
 # Focused window: solid / see-through again (handy for videos in the browser)
 bindsym --to-code $mod+u opacity 1
 bindsym --to-code $mod+Shift+u opacity $glass
+
+### Changes from the active theme, if it has any
+include ~/.config/themes/current/sway-effects*

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gtklock's own layout, with the @words@ filled in by lock.sh from the style's settings.
+     Every id must stay: gtklock looks them up. -->
+<interface>
+<!-- The scrolled window keeps tall content from growing past the screen: Sway would then
+     kill gtklock and leave the session locked with nothing to unlock it. -->
+<object class="GtkScrolledWindow" id="window-box">
+<property name="hscrollbar-policy">external</property><property name="vscrollbar-policy">external</property>
+<child><object class="GtkViewport"><child>
+  <object class="GtkBox">
+    <property name="name">window-box</property>
+    <property name="halign">@halign@</property>
+    <property name="valign">@valign@</property>
+    <property name="orientation">vertical</property>
+    <child>
+      <object class="GtkBox" id="info-box">
+        <property name="name">info-box</property>
+        <property name="halign">@text@</property>
+        <property name="orientation">vertical</property>
+        <child>
+          <object class="GtkBox" id="time-box">
+            <property name="name">time-box</property>
+            <property name="halign">@text@</property>
+            <property name="orientation">vertical</property>
+            <child>
+              <object class="GtkLabel" id="clock-label">
+                <property name="name">clock-label</property>
+                <property name="halign">@text@</property>
+                <property name="justify">center</property>
+              </object>
+              <packing><property name="position">@clockpos@</property></packing>
+            </child>
+            <child>
+              <object class="GtkLabel" id="date-label">
+                <property name="name">date-label</property>
+                <property name="halign">@text@</property>
+              </object>
+              <packing><property name="position">@datepos@</property></packing>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+     <!-- Keeps room for the password box while it's hidden, so the clock doesn't move -->
+     <object class="GtkBox" id="form-box">
+      <property name="name">form-box</property>
+      <property name="halign">@text@</property>
+      <property name="valign">end</property>
+      <child>
+      <object class="GtkRevealer" id="body-revealer">
+        <property name="name">body-revealer</property>
+        <property name="transition-type">none</property>
+        <property name="reveal-child">0</property>
+        <property name="valign">start</property>
+        <child>
+          <object class="GtkGrid" id="body-grid">
+            <property name="name">body-grid</property>
+            <property name="row-spacing">8</property>
+            <child>
+              <object class="GtkLabel" id="input-label">
+                <property name="name">input-label</property>
+                <property name="no-show-all">1</property>
+              </object>
+              <packing><property name="left-attach">0</property><property name="top-attach">0</property></packing>
+            </child>
+            <child>
+              <object class="GtkEntry" id="input-field">
+                <property name="name">input-field</property>
+                <property name="width-request">@width@</property>
+                <property name="xalign">@xalign@</property>
+                <property name="has-frame">0</property>
+                <property name="visibility">0</property>
+                <property name="caps-lock-warning">0</property>
+                <property name="input-purpose">password</property>
+                <property name="placeholder-text">Password</property>
+                <signal name="icon-release" handler="window_pw_toggle_vis"/>
+                <signal name="activate" handler="window_pw_check"/>
+              </object>
+              <packing><property name="left-attach">0</property><property name="top-attach">1</property></packing>
+            </child>
+            <child>
+              <object class="GtkRevealer" id="message-revealer">
+                <property name="transition-type">none</property>
+                <property name="no-show-all">1</property>
+                <child>
+                  <object class="GtkScrolledWindow" id="message-scrolled-window">
+                    <property name="hscrollbar-policy">never</property>
+                    <property name="max-content-height">256</property>
+                    <property name="propagate-natural-height">1</property>
+                    <child>
+                      <object class="GtkViewport">
+                        <child>
+                          <object class="GtkBox" id="message-box">
+                            <property name="orientation">vertical</property>
+                            <property name="homogeneous">1</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+              <packing><property name="left-attach">0</property><property name="top-attach">2</property></packing>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <property name="halign">@text@</property>
+                <property name="spacing">8</property>
+                <child>
+                  <object class="GtkLabel" id="warning-label"><property name="name">warning-label</property></object>
+                </child>
+                <child>
+                  <object class="GtkLabel" id="error-label"><property name="name">error-label</property></object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="unlock-button">
+                    <property name="name">unlock-button</property>
+                    <property name="no-show-all">1</property>
+                    <signal name="clicked" handler="window_pw_check"/>
+                  </object>
+                </child>
+              </object>
+              <packing><property name="left-attach">0</property><property name="top-attach">3</property></packing>
+            </child>
+          </object>
+        </child>
+      </object>
+      </child>
+     </object>
+      <packing><property name="expand">@spread@</property></packing>
+    </child>
+  </object>
+</child></object></child>
+</object>
+</interface>

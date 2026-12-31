@@ -1,0 +1,6 @@
+# SwayFX: small corners and a quiet shadow
+corner_radius 6
+shadow_blur_radius 18
+shadow_color #00000080
+shadow_inactive_color #00000040
+default_dim_inactive 0.08

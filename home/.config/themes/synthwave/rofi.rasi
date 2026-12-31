@@ -1,0 +1,4 @@
+inputbar { border: 0px 0px 2px 0px; border-color: #2de2e6; border-radius: 12px 12px 0px 0px; }
+prompt { text-color: #2de2e6; }
+element selected { background-image: linear-gradient(to right, #ff2e97, #ff7a3c); }
+element-text selected { text-color: #ffffff; }

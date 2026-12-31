@@ -1,0 +1,19 @@
+/* GTK 4 / libadwaita apps, linked as ~/.config/gtk-4.0/gtk.css while this theme is on */
+@define-color accent_color #ff6db6;
+@define-color accent_bg_color #e0207f;
+@define-color accent_fg_color #ffffff;
+@define-color window_bg_color #140a2b;
+@define-color window_fg_color #f2e6ff;
+@define-color view_bg_color #1a0e36;
+@define-color view_fg_color #f2e6ff;
+@define-color headerbar_bg_color #241246;
+@define-color headerbar_fg_color #f2e6ff;
+@define-color headerbar_backdrop_color #1a0e36;
+@define-color sidebar_bg_color #1e103e;
+@define-color sidebar_fg_color #f2e6ff;
+@define-color card_bg_color #2a1650;
+@define-color card_fg_color #f2e6ff;
+@define-color dialog_bg_color #241246;
+@define-color dialog_fg_color #f2e6ff;
+@define-color popover_bg_color #2a1650;
+@define-color popover_fg_color #f2e6ff;

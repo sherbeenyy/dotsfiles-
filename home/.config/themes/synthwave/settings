@@ -1,0 +1,6 @@
+# Extras a theme can have besides colors. Read by switch-theme.sh and gtklock/lock.sh;
+# themes without this file keep the normal font and wallpaper.
+# (More: wallpaper.png, sway-effects, rofi.rasi, gtk-4.0.css and the end of waybar-colors.css.)
+FONT="Exo 2"                 # menus, notifications and lock screen, not other apps; icons fall back to the Nerd Fonts
+FONT_SCALE=1                 # grow or shrink sizes made for Iosevka
+YARU=Yaru-magenta            # GTK theme and icons

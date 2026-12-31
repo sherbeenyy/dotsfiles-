@@ -4,7 +4,7 @@ THEME=$1
 if [ -z "$THEME" ]; then
   echo "Usage: ./switch-theme.sh <theme-name>"
   echo "Available themes: tokyo-night, gruvbox, catppuccin, nord, dracula"
-  echo "                  one-dark, rose-pine, everforest, monokai-pro, kanagawa, pitch-black"
+  echo "                  one-dark, rose-pine, everforest, monokai-pro, kanagawa, pitch-black, synthwave, classic"
   exit 1
 fi
 
@@ -14,6 +14,15 @@ if [ ! -d "$THEME_DIR" ]; then
   echo "Error: Theme '$THEME' does not exist."
   exit 1
 fi
+
+# Extras only some themes have: font, wallpaper... (see synthwave/settings)
+FONT= FONT_SCALE=1 YARU=
+[ -e "$THEME_DIR/settings" ] && . "$THEME_DIR/settings"
+# restyle <file>: put the theme's font (sizes scaled to match) in a compiled config
+restyle() {
+    [ -n "$FONT" ] && F="$FONT" S="$FONT_SCALE" perl -pi -e '
+        s/^(\s*font[=:].*?)Iosevka Nerd Font Propo( Bold)?((?: |:size=))(\d+)/$1 . $ENV{F} . ($2 \/\/ "") . $3 . int($4 * $ENV{S} + 0.5)/e' "$1"
+}
 
 # 1. Update the master symlink for includes
 ln -sfn "$THEME_DIR" "$HOME/.config/themes/current"
@@ -93,8 +102,26 @@ format=%b
 progress-color=over #${ACCENT}66
 EOF
 
+# Overrides for rofi/config.rasi, empty for most themes
+{
+    [ -n "$FONT" ] && echo "* { font: \"$FONT $(awk "BEGIN {print int(14 * $FONT_SCALE + 0.5)}")\"; }
+element-text selected { font: inherit; }"
+    [ -e "$THEME_DIR/rofi.rasi" ] && cat "$THEME_DIR/rofi.rasi"
+} > "$HOME/.config/rofi/theme.rasi"
+restyle "$HOME/.config/fuzzel/fuzzel.ini"
+[ -e "$THEME_DIR/mako-extra" ] && { echo; cat "$THEME_DIR/mako-extra"; } >> "$HOME/.config/mako/config"
+restyle "$HOME/.config/mako/config"
+
+# GTK 4 apps: only touch gtk.css if it's our own link
+GTK4="$HOME/.config/gtk-4.0/gtk.css"
+[[ $(readlink "$GTK4") == "$HOME/.config/themes/"* ]] && rm "$GTK4"
+if [ -e "$THEME_DIR/gtk-4.0.css" ] && [ ! -e "$GTK4" ]; then
+    mkdir -p "$HOME/.config/gtk-4.0"
+    ln -s "$THEME_DIR/gtk-4.0.css" "$GTK4"
+fi
+
 # GTK apps and icons: the Yaru accent closest to the theme
-case "$THEME" in
+[ -z "$YARU" ] && case "$THEME" in
     catppuccin|rose-pine|dracula) YARU=Yaru-purple ;;
     everforest)                   YARU=Yaru-sage ;;
     gruvbox|monokai-pro)          YARU=Yaru-bark ;;
@@ -102,10 +129,6 @@ case "$THEME" in
 esac
 sed -i "s/^icon-theme=.*/icon-theme=$YARU/" "$HOME/.config/fuzzel/fuzzel.ini"
 sed -i "s#^icon-path=.*#icon-path=/usr/share/icons/$YARU:/usr/share/icons/Yaru#" "$HOME/.config/mako/config"
-# Same font as the terminal in every GTK app (and Chrome's own interface)
-gsettings set org.gnome.desktop.interface font-name "Iosevka Nerd Font Propo 12" 2>/dev/null
-gsettings set org.gnome.desktop.interface document-font-name "Iosevka Nerd Font Propo 12" 2>/dev/null
-gsettings set org.gnome.desktop.interface monospace-font-name "Iosevka Nerd Font 12" 2>/dev/null
 gsettings set org.gnome.desktop.interface gtk-theme "$YARU-dark" 2>/dev/null
 echo "configuration { icon-theme: \"$YARU\"; }" >> "$HOME/.config/rofi/colors.rasi"
 gsettings set org.gnome.desktop.interface icon-theme "$YARU" 2>/dev/null
@@ -118,9 +141,12 @@ for c in bg fg accent red yellow; do
 done
 rm -f "$HOME/.config/swaylock/config"
 printf '%s\n' "$LOCK" > "$HOME/.config/swaylock/config"
+restyle "$HOME/.config/swaylock/config"
 WALL="$HOME/.local/share/backgrounds/back.jpg"
+[ -e "$THEME_DIR/wallpaper.png" ] && WALL="$THEME_DIR/wallpaper.png"
 BLURRED="$HOME/.cache/lock-background.jpg"
-if [ ! -e "$BLURRED" ] || [ "$(readlink -f "$WALL")" -nt "$BLURRED" ]; then
+if [ ! -e "$BLURRED" ] || [ "$(cat "$BLURRED.source" 2>/dev/null)" != "$WALL" ] || [ "$(readlink -f "$WALL")" -nt "$BLURRED" ]; then
+    echo "$WALL" > "$BLURRED.source"
     ffmpeg -loglevel error -y -i "$WALL" -vf "scale=1920:-2,gblur=sigma=18" -frames:v 1 -update 1 -q:v 3 "$BLURRED"
 fi
 
@@ -132,7 +158,7 @@ makoctl reload
 
 # foot only reads its colors at startup, so send the new ones to open terminals
 fc() { sed -n "s/^$1=//p" "$THEME_DIR/foot-colors.ini" | head -1; }
-ALPHA=$(sed -n 's/^alpha=0\.//p' "$HOME/.config/foot/foot.ini" | tail -1)
+ALPHA=$(cat "$HOME/.config/foot/foot.ini" "$THEME_DIR/foot-colors.ini" | awk -F= '/^alpha=/ {a = $2} END {print int(a * 100 + 0.5)}')
 SEQ="\e]10;#$(fc foreground)\e\\\\\e]11;[${ALPHA:-85}]#$(fc background)\e\\\\"
 for i in 0 1 2 3 4 5 6 7; do
     SEQ+="\e]4;$i;#$(fc regular$i)\e\\\\\e]4;$((i + 8));#$(fc bright$i)\e\\\\"

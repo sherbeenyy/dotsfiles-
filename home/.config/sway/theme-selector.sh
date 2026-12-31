@@ -1,7 +1,7 @@
 #!/bin/bash
 
 CURRENT=$(basename $(readlink ~/.config/themes/current))
-ALL_THEMES="tokyo-night gruvbox catppuccin nord dracula one-dark rose-pine everforest monokai-pro kanagawa pitch-black"
+ALL_THEMES="tokyo-night gruvbox catppuccin nord dracula one-dark rose-pine everforest monokai-pro kanagawa pitch-black synthwave classic"
 
 THEME_LIST=""
 for t in $ALL_THEMES; do
@@ -13,7 +13,7 @@ for t in $ALL_THEMES; do
 done
 
 # Fuzzel dropdown for themes
-CHOICE=$(echo -e "$THEME_LIST" | ~/.local/bin/launcher -d -p "󰏘   " --lines 11 -w 30)
+CHOICE=$(printf "%b" "$THEME_LIST" | ~/.local/bin/launcher -d -p "󰏘   " --lines 13 -w 30)
 
 if [ ! -z "$CHOICE" ]; then
     # Strip the (Active) part

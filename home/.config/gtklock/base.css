@@ -1,0 +1,24 @@
+/* Shared by every lock style; the theme's colors (@bg, @fg, @accent...) are put above this. */
+window {
+    background-color: @bg;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: @fg;
+    font-family: "Iosevka Nerd Font Propo";
+}
+#input-field {
+    background: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    color: @fg;
+    caret-color: @accent;
+    font-size: 18px;
+    min-height: 44px;
+}
+#input-field selection { background-color: alpha(@accent, 0.4); }
+#error-label, window #error-label { color: @red; font-size: 16px; }
+#warning-label { color: @yellow; font-size: 16px; }
+scrolledwindow, viewport, overshoot, undershoot { background: none; border: none; }
+#form-box { min-height: 84px; }

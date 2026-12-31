@@ -1,0 +1,21 @@
+/* lock: about=Clock in the bottom right corner, sharp wallpaper
+   lock: background=sharp
+   lock: time=%-I:%M %p
+   lock: date=%A, %d %B %Y
+   lock: halign=end
+   lock: valign=end
+   lock: text=end */
+window #window-box { margin: 0 90px 70px 0; }
+window #clock-label, window.focused:not(.hidden) #clock-label {
+    font-size: 120px;
+    font-weight: 300;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.6);
+}
+window #date-label, window.focused:not(.hidden) #date-label {
+    font-size: 26px;
+    color: @accent;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+#info-box { margin-bottom: 30px; }
+#input-field { border-bottom: 2px solid alpha(@fg, 0.35); border-radius: 0; }
+#input-field:focus { border-bottom-color: @accent; }

@@ -1,0 +1,8 @@
+# class                 border      bground     text        indicator   child_border
+client.focused          #ff2e97 #ff2e97 #ffffff #2de2e6   #ff2e97
+client.focused_inactive #2a1650 #2a1650 #f2e6ff #2a1650   #4a2a80
+client.unfocused        #2a1650 #2a1650 #8a74bd #2a1650   #4a2a80
+client.urgent           #ffd24a #ffd24a #140a2b #ffd24a   #ffd24a
+
+font pango:Orbitron 11
+output * bg ~/.config/themes/synthwave/wallpaper.png fill
