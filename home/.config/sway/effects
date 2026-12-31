@@ -31,7 +31,7 @@ shadow_inactive_color #00000060
 default_dim_inactive 0.12
 for_window [app_id="at.yrlf.wl_mirror"] dim_inactive 0.0
 
-### Launcher and notifications (the bar keeps its own solid look)
+### Launcher, notifications and bar
 layer_effects "launcher" {
     blur enable
     shadows enable
@@ -44,6 +44,13 @@ layer_effects "rofi" {
 }
 layer_effects "notifications" {
     blur enable
+    blur_ignore_transparent enable
+}
+
+# xray blurs only the wallpaper, which avoids patches where the bar updates
+layer_effects "waybar" {
+    blur enable
+    blur_xray enable
     blur_ignore_transparent enable
 }
 

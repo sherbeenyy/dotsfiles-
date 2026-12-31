@@ -1,5 +1,5 @@
 @define-color bg #0e1524;
-@define-color bg-alpha rgba(14, 21, 36, 0.92);
+@define-color bg-alpha rgba(14, 21, 36, 0.55);
 @define-color fg #d6deeb;
 @define-color border #1a2438;
 @define-color accent #a8cbe8;
@@ -24,7 +24,7 @@ window#waybar * {
 }
 /* One dark strip instead of panels, so the text stays readable over bright clouds.
    ":not(.x)" is only there to win over the bar's own style. */
-window#waybar:not(.x) { background: rgba(14, 21, 36, 0.82); border-radius: 6px; }
+window#waybar:not(.x) { background: rgba(14, 21, 36, 0.55); border-radius: 6px; }
 window#waybar #workspaces,
 window#waybar #window,
 window#waybar #clock,
@@ -52,3 +52,4 @@ window#waybar #backlight,
 window#waybar #pulseaudio,
 window#waybar #network,
 window#waybar #battery { padding: 0 11px; }
+tooltip.background { border-radius: 8px; }

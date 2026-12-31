@@ -1,5 +1,5 @@
 @define-color bg #282a36;
-@define-color bg-alpha rgba(40, 42, 54, 0.92);
+@define-color bg-alpha rgba(40, 42, 54, 0.55);
 @define-color fg #f8f8f2;
 @define-color border #44475a;
 @define-color accent #bd93f9;

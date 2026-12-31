@@ -39,15 +39,15 @@ BG=$(color bg) FG=$(color fg) ACCENT=$(color accent) RED=$(color red)
 # See-through with SwayFX (it blurs what's behind), nearly solid on stock sway
 GLASS=f2
 [ -x "$HOME/.local/opt/swayfx/bin/sway" ] && [ ! -e "$HOME/.config/sway/stock" ] && GLASS=99
-# The launcher is darker, so its text stands out over any window
+# The launcher and notifications: 8c is 55%, like the terminal (foot.ini) and the bar
 PANEL=f2
-[ "$GLASS" = 99 ] && PANEL=cc
+[ "$GLASS" = 99 ] && PANEL=8c
 
 cat >> "$HOME/.config/fuzzel/fuzzel.ini" <<EOF
 
 [colors]
 background=$BG$PANEL
-text=${FG}b3
+text=${FG}ff
 prompt=${ACCENT}ff
 placeholder=${FG}66
 input=${FG}ff
@@ -67,7 +67,6 @@ cat > "$HOME/.config/rofi/colors.rasi" <<EOF
     red: #$RED;
     glass: #$BG$PANEL;
     field: #${FG}12;
-    soft: #${FG}cc;
     dim: #${FG}66;
 }
 EOF
@@ -79,13 +78,13 @@ cat >> "$HOME/.config/mako/config" <<EOF
 [urgency=low]
 background-color=#$BG$PANEL
 border-color=#${FG}33
-text-color=#${FG}b3
+text-color=#${FG}
 format=<b>%s</b>\\n%b
 
 [urgency=normal]
 background-color=#$BG$PANEL
 border-color=#$ACCENT
-text-color=#${FG}d9
+text-color=#${FG}
 format=$TITLE\\n%b
 
 [urgency=critical]
