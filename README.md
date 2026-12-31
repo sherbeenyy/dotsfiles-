@@ -1,8 +1,8 @@
 # dotfiles
 
 Sway rice: SwayFX · waybar · foot · rofi · mako · gtklock · satty · starship · oh-my-zsh,
-with 13 switchable themes (`Alt+T` or `theme <name>`). `synthwave` and `classic` also change the font
-and prompt, `synthwave` the wallpaper too; see `themes/synthwave/settings` to do that in another theme.
+with 13 switchable themes (`Alt+T` or `theme <name>`). `synthwave` and `classic` also change the font,
+wallpaper and prompt; see `themes/synthwave/settings` to do that in another theme.
 
 ## Fresh Debian install
 

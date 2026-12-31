@@ -1,30 +1,28 @@
-@define-color bg #0e1524;
-@define-color bg-alpha rgba(14, 21, 36, 0.55);
-@define-color fg #d6deeb;
-@define-color border #1a2438;
-@define-color accent #a8cbe8;
-@define-color hover #6b7a94;
-@define-color black #1a2438;
-@define-color red #e07a80;
-@define-color green #aab6c9;
-@define-color yellow #d6bd7e;
-@define-color blue #aab6c9;
-@define-color magenta #aab6c9;
-@define-color cyan #aab6c9;
-@define-color white #d6deeb;
-@define-color inactive #6b7a94;
+@define-color bg #050505;
+@define-color bg-alpha rgba(5, 5, 5, 0.55);
+@define-color fg #d6d6d6;
+@define-color border #161616;
+@define-color accent #45b8ac;
+@define-color hover #808080;
+@define-color black #161616;
+@define-color red #e8636b;
+@define-color green #d6d6d6;
+@define-color yellow #d6d6d6;
+@define-color blue #d6d6d6;
+@define-color magenta #d6d6d6;
+@define-color cyan #d6d6d6;
+@define-color white #d6d6d6;
+@define-color inactive #808080;
 
 /* This is loaded before the bar's own style, so the "window#waybar" in front is what
    makes these win. */
 window#waybar * {
-    font-family: "Terminess Nerd Font", "Symbols Nerd Font", "Iosevka Nerd Font Propo";
-    font-size: 18px;
-    font-weight: 700;
+    font-family: "ProFont IIx Nerd Font", "Symbols Nerd Font", "Iosevka Nerd Font Propo";
+    font-size: 14px;
+    font-weight: 400;
     font-style: normal;
 }
-/* One dark strip instead of panels, so the text stays readable over bright clouds.
-   ":not(.x)" is only there to win over the bar's own style. */
-window#waybar:not(.x) { background: rgba(14, 21, 36, 0.55); border-radius: 6px; }
+/* No panels: just text on the wallpaper, all white, with teal for the current workspace */
 window#waybar #workspaces,
 window#waybar #window,
 window#waybar #clock,
@@ -34,8 +32,8 @@ window#waybar #tray {
     background: transparent;
     border-color: transparent;
 }
-window#waybar #cpu,
-window#waybar #backlight { color: #aab6c9; }
+/* A muted microphone is normal, so it is grey; red is only for problems */
+window#waybar #pulseaudio.mic.source-muted { color: @inactive; }
 /* The current workspace is underlined, not filled */
 window#waybar #workspaces button { border-radius: 0; }
 window#waybar #workspaces button.focused {
@@ -52,4 +50,3 @@ window#waybar #backlight,
 window#waybar #pulseaudio,
 window#waybar #network,
 window#waybar #battery { padding: 0 11px; }
-tooltip.background { border-radius: 8px; }

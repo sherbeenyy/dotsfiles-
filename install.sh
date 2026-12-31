@@ -203,12 +203,12 @@ step_fonts() {
             || { rm -f "$extra/$file"; warn "failed to download $file"; }
     done
 
-    # Terminus Bold for the classic theme (Nerd Fonts call it Terminess)
-    if [ ! -s "$dir/Terminus/TerminessNerdFont-Bold.ttf" ]; then
-        echo "  downloading Terminus"
-        mkdir -p "$dir/Terminus"
-        curl -fsSL "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Terminus.tar.xz" \
-            | tar -xJ -C "$dir/Terminus" TerminessNerdFont-Bold.ttf LICENSE.txt || warn "failed to download Terminus"
+    # ProFont for the classic theme
+    if [ ! -s "$dir/ProFont/ProFontIIxNerdFont-Regular.ttf" ]; then
+        echo "  downloading ProFont"
+        mkdir -p "$dir/ProFont"
+        curl -fsSL "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/ProFont.tar.xz" \
+            | tar -xJ -C "$dir/ProFont" ProFontIIxNerdFont-Regular.ttf LICENSE || warn "failed to download ProFont"
     fi
 
     # Old terminal font for the terminal lock screen

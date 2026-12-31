@@ -1,7 +1,8 @@
 # class                 border      bground     text        indicator   child_border
-client.focused          #5b7fa3 #5b7fa3 #0e1524 #5b7fa3   #5b7fa3
-client.focused_inactive #1a2438 #1a2438 #d6deeb #1a2438   #233049
-client.unfocused        #1a2438 #1a2438 #6b7a94 #1a2438   #233049
-client.urgent           #e07a80 #e07a80 #0e1524 #e07a80   #e07a80
+client.focused          #2f7d75 #2f7d75 #050505 #2f7d75   #2f7d75
+client.focused_inactive #161616 #161616 #d6d6d6 #161616   #242424
+client.unfocused        #161616 #161616 #808080 #161616   #242424
+client.urgent           #e8636b #e8636b #050505 #e8636b   #e8636b
 
-font pango:Terminess Nerd Font Bold 13
+font pango:ProFont IIx Nerd Font 11
+output * bg ~/.config/themes/classic/wallpaper.png fill

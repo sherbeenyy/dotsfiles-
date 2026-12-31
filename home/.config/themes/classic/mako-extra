@@ -1,18 +1,18 @@
 # Added after the shared notification look: small corners, thin quiet edges and
-# titles set apart by color, since all text is bold
+# titles set apart by color, since the font has no bold
 [urgency=low]
-format=<span foreground="#d6deeb">%s</span>\n%b
+format=<span foreground="#d6d6d6">%s</span>\n%b
 border-size=1
 border-radius=8
 
 [urgency=normal]
-format=<span foreground="#a8cbe8">%s</span>\n%b
+format=<span foreground="#45b8ac">%s</span>\n%b
 border-size=1
 border-radius=8
-border-color=#2f3d57
+border-color=#333333
 
 [urgency=critical]
-format=<span foreground="#e07a80">%s</span>\n%b
+format=<span foreground="#e8636b">%s</span>\n%b
 border-size=1
 border-radius=8
 
@@ -21,6 +21,6 @@ format=%s
 
 [category=osd]
 format=%b
-font=Terminess Nerd Font Bold 14
+font=ProFont IIx Nerd Font 11
 border-size=1
 border-radius=8

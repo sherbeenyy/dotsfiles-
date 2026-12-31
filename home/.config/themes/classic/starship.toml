@@ -1,17 +1,17 @@
-# The prompt pet, folder and branch, with the command line below: ~/folder (main) ⏎ ❯
-format = "(${env_var.PET_OK}${env_var.PET_ERR}${env_var.PET_ZZ}${env_var.PET_HUNGRY} )$directory$git_branch$git_status$line_break$character"
+# One quiet line, with the prompt pet: ~/folder main ❯
+format = "(${env_var.PET_OK}${env_var.PET_ERR}${env_var.PET_ZZ}${env_var.PET_HUNGRY} )$directory$git_branch$git_status$character"
 palette = "classic"
 
 [palettes.classic]
-red = "#e07a80"
-green = "#8fb28a"
-yellow = "#d6bd7e"
-blue = "#7fa6e0"
-magenta = "#b096c4"
-cyan = "#7fb0b5"
-white = "#d6deeb"
-black = "#1a2438"
-accent = "#a8cbe8"
+red = "#e8636b"
+green = "#45b8ac"
+yellow = "#d6d6d6"
+blue = "#45b8ac"
+magenta = "#a8a8a8"
+cyan = "#8fd6cd"
+white = "#d6d6d6"
+black = "#161616"
+accent = "#45b8ac"
 
 [directory]
 style = "white"
@@ -21,8 +21,8 @@ truncate_to_repo = false
 
 [git_branch]
 symbol = ""
-style = "yellow"
-format = '[\($symbol$branch\)]($style) '
+style = "accent"
+format = "[$symbol$branch]($style) "
 
 [git_status]
 style = "red"

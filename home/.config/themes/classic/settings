@@ -1,6 +1,6 @@
 # Extras a theme can have besides colors. Read by switch-theme.sh and gtklock/lock.sh;
 # themes without this file keep the normal font and wallpaper.
-# (More: wallpaper.png if it should not use the normal one, sway-effects, rofi.rasi, mako-extra, gtk-4.0.css and the end of waybar-colors.css.)
-FONT="Terminess Nerd Font"   # Terminus, the Linux console font (only its bold is installed); bar, menus, notifications and lock screen, not other apps
-FONT_SCALE=1                 # grow or shrink sizes made for Iosevka
-YARU=Yaru-blue               # GTK theme and icons
+# (More: wallpaper.png, sway-effects, rofi.rasi, mako-extra, gtk-4.0.css and the end of waybar-colors.css.)
+FONT="ProFont IIx Nerd Font" # ProFont, from 90s Macintosh; bar, menus, notifications and lock screen, not other apps
+FONT_SCALE=0.79              # grow or shrink sizes made for Iosevka
+YARU=Yaru-prussiangreen      # GTK theme and icons
